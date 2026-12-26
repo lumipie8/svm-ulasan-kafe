@@ -1,0 +1,323 @@
+/* Tema monokrom bersih sesuai wireframe SVM Ulasan Kafe */
+
+.stApp {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+}
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  padding: 2.75rem 2.2rem 2rem 2.2rem;
+  max-width: 100%;
+}
+
+/* --- SIDEBAR --- */
+section[data-testid="stSidebar"] {
+  background-color: #f3f5f8;
+}
+
+/* Paksa lebar & border HANYA saat sidebar terbuka */
+@media (min-width: 769px) {
+  section[data-testid="stSidebar"][aria-expanded="true"] {
+    width: 240px !important;
+    min-width: 240px !important;
+    max-width: 240px !important;
+    border-right: 1px solid #cbd5e1;
+  }
+}
+
+/* Saat sidebar ditutup, lipat penuh tanpa sisa ruang kosong di kiri */
+section[data-testid="stSidebar"][aria-expanded="false"] {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  border-right: none !important;
+}
+
+@media (max-width: 768px) {
+  .block-container,
+  [data-testid="stMainBlockContainer"] {
+    padding: 3rem 1rem 1.5rem 1rem;
+  }
+  section[data-testid="stSidebar"][aria-expanded="true"] {
+    max-width: 82vw !important;
+    border-right: 1px solid #cbd5e1;
+  }
+}
+
+/* Layout flex sidebar agar kotak status menempel di bawah */
+section[data-testid="stSidebar"][aria-expanded="true"]
+  [data-testid="stSidebarContent"] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 !important;
+}
+
+section[data-testid="stSidebar"][aria-expanded="true"]
+  [data-testid="stSidebarHeader"] {
+  padding: 0.65rem 0.65rem 0 1rem !important;
+  margin-bottom: 0 !important;
+  min-height: 2rem !important;
+}
+
+section[data-testid="stSidebar"][aria-expanded="true"]
+  [data-testid="stSidebarUserContent"] {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 1rem 1.25rem 1rem !important;
+}
+
+section[data-testid="stSidebar"][aria-expanded="true"]
+  [data-testid="stSidebarUserContent"]
+  > div,
+section[data-testid="stSidebar"][aria-expanded="true"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stVerticalBlock"] {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Tombol navigasi sidebar full width (tidak memengaruhi tombol << di header) */
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  div.stButton,
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  div[data-testid="stButton"],
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stElementContainer"]:has(button),
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  div.element-container:has(button) {
+  width: 100% !important;
+}
+
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  div.stButton
+  > button,
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  div[data-testid="stButton"]
+  > button,
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stBaseButton-primary"],
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stBaseButton-secondary"] {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  border-radius: 8px !important;
+  padding: 0.55rem 0.85rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  button[kind="primary"],
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stBaseButton-primary"] {
+  background-color: #aeb7c2 !important;
+  color: #111827 !important;
+  border: 1px solid #9aa5b4 !important;
+}
+
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  button[kind="secondary"],
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stBaseButton-secondary"] {
+  background-color: transparent !important;
+  color: #1f2937 !important;
+  border: 1px solid transparent !important;
+}
+
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  button[kind="secondary"]:hover,
+section[data-testid="stSidebar"]
+  [data-testid="stSidebarUserContent"]
+  [data-testid="stBaseButton-secondary"]:hover {
+  background-color: #e5e9f0 !important;
+}
+
+/* Header Brand Sidebar */
+.wf-brand {
+  margin-bottom: 1.15rem;
+}
+
+.wf-brand-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.25;
+}
+
+.wf-brand-sub {
+  font-size: 0.8rem;
+  color: #4b5563;
+}
+
+/* Kotak Status Sidebar didorong ke paling bawah */
+section[data-testid="stSidebar"]
+  [data-testid="stElementContainer"]:has(.wf-status-box),
+section[data-testid="stSidebar"] div.element-container:has(.wf-status-box) {
+  margin-top: auto !important;
+  padding-top: 1.25rem;
+}
+
+.wf-status-box {
+  margin-top: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  font-size: 0.82rem;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* Kartu Container Streamlit */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+  border: 1px solid #9ca3af !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  padding: 1.05rem 1.2rem !important;
+}
+
+/* Judul Halaman & Kartu */
+.wf-page-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.15rem 0;
+  line-height: 1.2;
+}
+
+.wf-page-sub {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 0.85rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #9ca3af;
+}
+
+.wf-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.55rem 0;
+}
+
+/* Badge & Hasil Preprocessing */
+.wf-badge {
+  display: inline-block;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: #4b5563;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 0.7rem;
+}
+
+.wf-badge-netral {
+  background-color: #6b7280;
+}
+
+.wf-badge-negatif {
+  background-color: #374151;
+}
+
+.wf-prep-box {
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.83rem;
+  color: #374151;
+  margin-bottom: 0.9rem;
+}
+
+.wf-prep-label {
+  font-size: 0.73rem;
+  color: #6b7280;
+  margin-bottom: 0.15rem;
+}
+
+.wf-section-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+/* Progress Bar Platt Scaling */
+.wf-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.86rem;
+}
+
+.wf-bar-label {
+  width: 60px;
+  color: #1f2937;
+}
+
+.wf-bar-track {
+  flex: 1;
+  height: 12px;
+  background-color: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.wf-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.wf-bar-val {
+  width: 48px;
+  text-align: right;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Kartu Metrik */
+.wf-metric-label {
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 0.25rem;
+}
+
+.wf-metric-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.15;
+}
+
+.wf-metric-sub {
+  font-size: 0.76rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
